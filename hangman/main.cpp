@@ -3,7 +3,7 @@
 #include <iostream>
 
 int main(int, char**) {
-    WordGeneratorAPI* word_generator = new WordGeneratorAPI(new WordGeneratorRandomWordWithMetadataClient());
+    WordGeneratorAPI* word_generator = new WordGeneratorAPI(new WordGeneratorRandomWordClient());
     Game* game = new Game(word_generator->generate_word(), 6);
     Display* display = new Console(game);
     Inputter* inputter = new ConsoleInputter();
