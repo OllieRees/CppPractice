@@ -3,18 +3,20 @@
 #include <iostream>
 
 int main(int, char**) {
-    WordGeneratorAPI* word_generator = new WordGeneratorAPI(new WordGeneratorRandomWordWithMetadataClient());
+    WordGeneratorAPI* word_generator = new WordGeneratorAPI(new WordGeneratorRandomWordClient());
     Game* game = new Game(word_generator->generate_word(), 6);
     Display* display = new Console(game);
     Inputter* inputter = new ConsoleInputter();
 
     State state = State::in_progress;
     while (state == State::in_progress) {
+        display->display_hangman();
         display->display_word();
         char guess = inputter->input_letter();
         state = game->make_guess(guess);
     }
 
+    display->display_hangman();
     display->display_word();
     if (state == State::win) {
         std::cout << "Congratulations! You won!\n";
